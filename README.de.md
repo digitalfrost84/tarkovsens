@@ -1,10 +1,30 @@
+<div align="center">
+
+<img src="docs/icon-192.png" alt="Tarkov Sensitivity" width="76" height="76">
+
 # Tarkov Sensitivity
+
+**Windows-Rechner für die Maussensitivität in Escape from Tarkov, EFT Arena und SPTarkov — Hipfire- und ADS-Werte mit einem Klick in alle drei Spielkonfigurationen schreiben.**
+
+[![Release](https://img.shields.io/github/v/release/digitalfrost84/tarkovsens?label=Release)](https://github.com/digitalfrost84/tarkovsens/releases/latest)
+[![Plattform](https://img.shields.io/badge/Plattform-Windows%20x64-0078D6?logo=windows&logoColor=white)](#download)
+[![Python](https://img.shields.io/badge/Python-3.13%20%2F%20WebView2-3776AB?logo=python&logoColor=white)](#aus-dem-quellcode-starten-und-bauen)
 
 [English](README.md) · Deutsch
 
-Tarkov Sensitivity ist ein Windows-Rechner für die Maussensitivität in **Escape from Tarkov, EFT Arena und SPTarkov**. Du kannst beliebige der drei Spiele auswählen und mit einem Klick dieselben Hipfire- und ADS-Werte in ihren Konfigurationsdateien speichern.
+[Vorschau](#vorschau) · [Download](#download) · [Bedienung](#bedienung) · [Selbst bauen](#aus-dem-quellcode-starten-und-bauen)
 
-<img src="docs/tarkovsens-preview.png" alt="Tarkov Sensitivity mit Mausweg für 180° und 360°, drei ADS-Voreinstellungen und allen drei ausgewählten Spielkonfigurationen" width="680">
+</div>
+
+---
+
+## Vorschau
+
+<p align="center">
+  <img src="docs/tarkovsens-preview.png" alt="Tarkov Sensitivity mit Mausweg für 180° und 360°, drei ADS-Voreinstellungen und allen drei ausgewählten Spielkonfigurationen" width="720">
+</p>
+
+---
 
 ## Download
 

@@ -1,10 +1,30 @@
+<div align="center">
+
+<img src="docs/icon-192.png" alt="Tarkov Sensitivity" width="76" height="76">
+
 # Tarkov Sensitivity
+
+**Windows mouse sensitivity calculator for Escape from Tarkov, EFT Arena, and SPTarkov — sync hip-fire and ADS values across all three configs in one click.**
+
+[![Release](https://img.shields.io/github/v/release/digitalfrost84/tarkovsens?label=Release)](https://github.com/digitalfrost84/tarkovsens/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?logo=windows&logoColor=white)](#download)
+[![Python](https://img.shields.io/badge/Python-3.13%20%2F%20WebView2-3776AB?logo=python&logoColor=white)](#run-from-source-and-build)
 
 English · [Deutsch](README.de.md)
 
-Tarkov Sensitivity is a Windows mouse sensitivity calculator for **Escape from Tarkov, EFT Arena, and SPTarkov**. Select any combination of the three games to save the same hip-fire and ADS values to their configuration files in one click.
+[Preview](#preview) · [Download](#download) · [How to Use](#how-to-use) · [Build from Source](#run-from-source-and-build)
 
-<img src="docs/tarkovsens-preview.png" alt="Tarkov Sensitivity showing the 180° and 360° mouse travel ruler, three ADS presets, and all three game configurations selected" width="680">
+</div>
+
+---
+
+## Preview
+
+<p align="center">
+  <img src="docs/tarkovsens-preview.png" alt="Tarkov Sensitivity showing the 180° and 360° mouse travel ruler, three ADS presets, and all three game configurations selected" width="720">
+</p>
+
+---
 
 ## Download
 
