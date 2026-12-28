@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  checks:
+    name: Lint & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install ruff
+        run: python -m pip install --upgrade ruff
+      - name: Run repository checks
+        run: bash scripts/check.sh
+
+  windows-build:
+    name: Windows Build Verification
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run repository checks on Windows
+        shell: bash
+        run: bash scripts/check.sh
+      - name: Build executable with PyInstaller
+        run: python -m PyInstaller --noconfirm tarkovsens_gui.spec
+      - name: Verify executable output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist/tarkovsens_gui.exe")) {
+            throw "dist/tarkovsens_gui.exe was not produced"
+          }
+          Get-Item "dist/tarkovsens_gui.exe" | Select-Object Name, Length
