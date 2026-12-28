@@ -1,51 +1,69 @@
 <div align="center">
 
-<img src="docs/icon-192.png" alt="Tarkov Sensitivity" width="76" height="76">
+<img src="docs/icon-192.png" alt="Tarkov Sensitivity icon" width="76" height="76">
 
 # Tarkov Sensitivity
 
-**Windows mouse sensitivity calculator for Escape from Tarkov, EFT Arena, and SPTarkov — sync hip-fire and ADS values across all three configs in one click.**
+**Calculate cm/360° mouse sensitivity and sync hip-fire and ADS settings across Escape from Tarkov, EFT Arena, and SPTarkov.**
 
 [![Release](https://img.shields.io/github/v/release/digitalfrost84/tarkovsens?label=Release)](https://github.com/digitalfrost84/tarkovsens/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/digitalfrost84/tarkovsens/ci.yml?branch=main&label=CI)](https://github.com/digitalfrost84/tarkovsens/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?logo=windows&logoColor=white)](#download)
-[![Python](https://img.shields.io/badge/Python-3.13%20%2F%20WebView2-3776AB?logo=python&logoColor=white)](#run-from-source-and-build)
 
 English · [Deutsch](README.de.md)
 
-[Preview](#preview) · [Download](#download) · [How to Use](#how-to-use) · [Build from Source](#run-from-source-and-build)
+[Download](#download) · [Quick Start](#quick-start) · [User Guide](docs/guide.md) · [Build](#build-from-source)
 
 </div>
 
----
-
-## Preview
-
 <p align="center">
-  <img src="docs/tarkovsens-preview.png" alt="Tarkov Sensitivity showing the 180° and 360° mouse travel ruler, three ADS presets, and all three game configurations selected" width="720">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/tarkovsens-preview-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/tarkovsens-preview-light.png">
+    <img src="docs/tarkovsens-preview-light.png" alt="Tarkov Sensitivity showing DPI, turn distance, the 180° and 360° mousepad ruler, ADS presets, and Escape from Tarkov, EFT Arena, and SPTarkov configuration targets" width="660">
+  </picture>
 </p>
 
----
+## One Sensitivity Across Three Games
+
+Escape from Tarkov, EFT Arena, and SPTarkov store mouse settings in separate `Control.ini` files. Tarkov Sensitivity finds all three configs, writes your chosen values in one click, and offers instant Undo if you want your previous settings back.
+
+## Dial In cm/360° Visually
+
+Raw sensitivity numbers tell you little about real hand movement. Enter your mouse DPI, then drag the mousepad ruler or slider to pick an exact 180° and 360° turn distance while comparing directly against your current config.
+
+## Matched Red-Dot ADS
+
+Tarkov scales aiming sensitivity differently from hip-fire, so identical numbers feel slower through a red dot. Switch between **80% Speed**, **1:1 Red Dot**, **Same Value**, or a custom number to keep aiming consistent whenever your hip-fire distance changes.
 
 ## Download
 
-Download [tarkovsens_gui.exe for Windows x64](https://github.com/digitalfrost84/tarkovsens/releases/latest/download/tarkovsens_gui.exe). The app requires the Microsoft Edge WebView2 Runtime.
+- **Windows x64 executable:** [tarkovsens_gui.exe](https://github.com/digitalfrost84/tarkovsens/releases/latest/download/tarkovsens_gui.exe)
+- **Checksums & release notes:** [Latest Release](https://github.com/digitalfrost84/tarkovsens/releases/latest)
+- **Requirement:** Microsoft Edge WebView2 Runtime (preinstalled on Windows 11)
 
-## How to use
+## Quick Start
 
-1. Enter your mouse DPI and the distance you want to move your mouse for a full 360° turn. The ruler shows the mouse travel for both 180° and 360°.
-2. Choose **80% Speed** for slower red-dot rotation, **1:1 Red Dot** to match hip-fire rotation speed using the app's red-dot factor, or **Same Value** to use the same numeric value for hip-fire and ADS. You can also type an ADS value directly.
-3. Close the games, select the configuration files you want to update, and click **Save to Config**.
+1. Close Escape from Tarkov, EFT Arena, and SPTarkov so the games do not overwrite your changes.
+2. Enter your mouse DPI and set your target 360° turn distance.
+3. Choose an ADS preset or type a custom ADS value.
+4. Select the games you want to update and click **Save to Config**.
 
-The app looks for the Tarkov and Arena settings under `%APPDATA%\Battlestate Games`. For SPTarkov, it checks running SPT processes and Windows shortcuts. If it finds no installation or finds more than one, click **Choose SPT Folder** and select your SPT folder. The app remembers the selected configuration.
+For SPTarkov folder setup, the sensitivity formula, keyboard shortcuts, CLI usage, and troubleshooting, read the [User Guide](docs/guide.md).
 
-## Run from source and build
+## Build from Source
 
 On Windows with Python 3.13:
 
 ```powershell
-python -m pip install pywebview==6.2.1 pythonnet==3.2.1 clr-loader==0.3.1 pyinstaller==6.22.3
+python -m pip install -r requirements.txt
 python tarkovsens_gui.py
 python -m PyInstaller --noconfirm tarkovsens_gui.spec
 ```
 
-PyInstaller writes the executable to `dist\tarkovsens_gui.exe`.
+PyInstaller writes the standalone executable to `dist\tarkovsens_gui.exe`.
+
+---
+
+Released under the [MIT License](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for release history.
